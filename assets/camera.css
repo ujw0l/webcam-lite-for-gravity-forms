@@ -1,0 +1,238 @@
+/* Scope the widget to its Gravity Forms field so theme resets do not override its layout. */
+.gform_wrapper .gfield .ujw0l-webcam-lite {
+	--webcam-surface: #fff;
+	--webcam-soft: #f8faff;
+	--webcam-line: #dbe2ee;
+	--webcam-text: #18243d;
+	--webcam-muted: #4c5a74;
+	--webcam-accent: var(--gf-color-primary, #204ce5);
+	--webcam-on-accent: var(--gf-color-primary-contrast, #fff);
+	--webcam-error: #a12025;
+
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: 0.75rem;
+	width: 100%;
+	margin: 0;
+	padding: clamp(0.75rem, 2.5vw, 1rem);
+	border: 1px solid var(--webcam-line);
+	border-radius: 0.875rem;
+	background: var(--webcam-surface);
+	color: var(--webcam-text);
+	container: ujw0l-webcam / inline-size;
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite [hidden] {
+	display: none !important;
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-stage {
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+	min-inline-size: 0;
+	border-radius: 0.625rem;
+	background: #172030;
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite[data-state="idle"] {
+	grid-template-columns: minmax(0, 1fr) auto;
+	background: var(--webcam-soft);
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite[data-state="idle"] .ujw0l-webcam-stage {
+	place-items: center start;
+	background: transparent;
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite[data-state="opening"] .ujw0l-webcam-stage {
+	min-block-size: 7.5rem;
+	background: var(--webcam-soft);
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-empty {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-inline-size: 0;
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-empty p,
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-status {
+	margin: 0;
+	color: var(--webcam-muted);
+	font-size: 0.875rem;
+	line-height: 1.45;
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-icon-tile {
+	display: grid;
+	place-items: center;
+	flex: none;
+	inline-size: 2.5rem;
+	block-size: 2.5rem;
+	border-radius: 0.625rem;
+	background: #e9efff;
+	color: var(--webcam-accent);
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-icon {
+	position: relative;
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	inline-size: 1.25rem;
+	block-size: 0.875rem;
+	margin-block-start: 0.125rem;
+	border: 1.5px solid currentColor;
+	border-radius: 0.25rem;
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-icon::before {
+	position: absolute;
+	inset-block-start: -0.25rem;
+	inline-size: 0.5rem;
+	block-size: 0.19rem;
+	border-radius: 0.125rem 0.125rem 0 0;
+	background: currentColor;
+	content: "";
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-icon::after {
+	box-sizing: border-box;
+	inline-size: 0.42rem;
+	block-size: 0.42rem;
+	border: 1px solid currentColor;
+	border-radius: 50%;
+	content: "";
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite [data-video],
+.gform_wrapper .gfield .ujw0l-webcam-lite [data-preview] {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-block-size: min(32rem, 65vh);
+	object-fit: contain;
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	min-inline-size: 0;
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-button {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.45rem;
+	max-inline-size: 100%;
+	min-block-size: 2.75rem;
+	margin: 0;
+	padding: 0.5625rem 0.875rem;
+	border: 1px solid transparent;
+	border-radius: 0.5rem;
+	box-shadow: none;
+	font-family: inherit;
+	font-size: 0.875rem;
+	font-weight: 650;
+	line-height: 1.3;
+	text-align: center;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	text-transform: none;
+	cursor: pointer;
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-primary {
+	border-color: var(--webcam-accent);
+	background: var(--webcam-accent);
+	color: var(--webcam-on-accent);
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-primary:hover {
+	filter: brightness(0.9);
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-secondary {
+	border-color: var(--webcam-line);
+	background: var(--webcam-surface);
+	color: var(--webcam-text);
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-secondary:hover {
+	background: var(--webcam-soft);
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-button:focus-visible {
+	outline: 2px solid var(--webcam-accent);
+	outline-offset: 2px;
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-shutter {
+	box-sizing: border-box;
+	inline-size: 1rem;
+	block-size: 1rem;
+	flex: none;
+	border: 2px solid currentColor;
+	border-radius: 50%;
+	background: radial-gradient(circle, currentColor 0 38%, transparent 42%);
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-status {
+	grid-column: 1 / -1;
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-status:empty {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	clip-path: inset(50%);
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-status[data-error] {
+	color: var(--webcam-error);
+	font-weight: 600;
+}
+
+.gform_wrapper .gfield .ujw0l-webcam-lite[data-state="opening"] .ujw0l-webcam-stage:has(video[hidden])::after {
+	box-sizing: border-box;
+	inline-size: 1.5rem;
+	block-size: 1.5rem;
+	border: 2px solid var(--webcam-line);
+	border-block-start-color: var(--webcam-accent);
+	border-radius: 50%;
+	content: "";
+}
+
+@container ujw0l-webcam (max-width: 22rem) {
+	.gform_wrapper .gfield .ujw0l-webcam-lite[data-state="idle"] .ujw0l-webcam-stage {
+		grid-column: 1 / -1;
+	}
+
+	.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-actions {
+		grid-column: 1 / -1;
+	}
+
+	.gform_wrapper .gfield .ujw0l-webcam-lite .ujw0l-webcam-button {
+		flex: 1 1 auto;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.gform_wrapper .gfield .ujw0l-webcam-lite[data-state="opening"] .ujw0l-webcam-stage:has(video[hidden])::after {
+		animation: ujw0l-webcam-spin 0.8s linear infinite;
+	}
+}
+
+@keyframes ujw0l-webcam-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
