@@ -4,7 +4,7 @@ Tags: gravity forms, webcam, camera, photo capture
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,11 +25,10 @@ Webcam Lite requires an active copy of Gravity Forms 2.9 or later, a browser wit
 
 Explore these separately sold add-ons.
 
-* Webcam for Gravity Forms adds separate webcam fields to the same form.
-* Multi Image Webcam for Gravity Forms saves several photos from one webcam in a single field.
-* Multi Image Cam for Gravity Forms saves several photos and lets visitors switch between available cameras.
+* [Webcam for Gravity Forms](https://gfaddon.ujwolb.com.np/addon/webcam-for-gravity-forms/) — Add separate webcam fields to the same form.
+* [Multi Image Webcam for Gravity Forms](https://gfaddon.ujwolb.com.np/addon/multi-image-webcam-for-gravity-forms/) — Save several photos from one webcam in a single field.
+* [Multi Image Cam for Gravity Forms](https://gfaddon.ujwolb.com.np/addon/multi-image-cam-for-gravity-forms/) — Save several photos and switch between available cameras.
 
-[Compare webcam add-ons](https://gfaddon.ujwolb.com.np/)
 
 = Privacy =
 
@@ -58,6 +57,9 @@ You can download each photo from its entry detail screen. CSV exports and notifi
 2. The webcam field on mobile, with a full-width camera button.
 
 == Changelog ==
+
+= 1.0.5 =
+* Linked each paid add-on directly in the readme, field settings, and duplicate-field notice.
 
 = 1.0.4 =
 * Preserved the camera controls’ touch targets and focus styles in the Gravity Forms framework theme.

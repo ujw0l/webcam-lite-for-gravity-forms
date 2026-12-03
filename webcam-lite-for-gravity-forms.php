@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Webcam Lite for Gravity Forms
  * Description: Add one webcam field per form and save the latest photo with each Gravity Forms entry.
- * Version: 1.0.4
+ * Version: 1.0.5
  * Requires at least: 6.8
  * Requires PHP: 7.4
  * Author: Ujwol Bastakoti
@@ -17,13 +17,14 @@ namespace Ujw0l\WebcamLite;
 defined( 'ABSPATH' ) || exit;
 
 const FIELD_TYPE = 'ujw0l_webcam_lite';
-const VERSION = '1.0.4';
+const VERSION = '1.0.5';
 const MIN_GRAVITY_FORMS = '2.9';
 
 add_action( 'gform_loaded', __NAMESPACE__ . '\\register_field', 10 );
 add_action( 'admin_notices', __NAMESPACE__ . '\\dependency_notice' );
 add_action( 'gform_field_standard_settings', __NAMESPACE__ . '\\render_pro_options' );
 add_action( 'gform_enqueue_scripts', __NAMESPACE__ . '\\enqueue_camera', 10, 1 );
+add_filter( 'gform_add_field_buttons', __NAMESPACE__ . '\\use_custom_field_limit' );
 add_filter( 'gform_form_update_meta', __NAMESPACE__ . '\\limit_webcam_fields', 10, 3 );
 
 function gravity_forms_ready() {
@@ -48,6 +49,20 @@ function dependency_notice() {
 		'</p></div>';
 }
 
+function use_custom_field_limit( $groups ) {
+	foreach ( $groups as &$group ) {
+		foreach ( $group['fields'] as &$button ) {
+			if ( FIELD_TYPE === ( $button['data-type'] ?? '' ) ) {
+				// Let the editor's add-field filter run before Gravity Forms shows its generic notice.
+				$button['data-duplicatable'] = true;
+				return $groups;
+			}
+		}
+	}
+
+	return $groups;
+}
+
 function render_pro_options( $position ) {
 	if ( -1 !== $position ) {
 		return;
@@ -55,14 +70,44 @@ function render_pro_options( $position ) {
 	?>
 	<li class="field_setting ujw0l_webcam_pro_options_setting">
 		<strong><?php esc_html_e( 'Need more than one photo?', 'webcam-lite-for-gravity-forms' ); ?></strong>
-		<p><?php esc_html_e( 'Explore these separately sold add-ons.', 'webcam-lite-for-gravity-forms' ); ?></p>
-		<ul>
-			<li><?php esc_html_e( 'Webcam for Gravity Forms adds separate webcam fields to the same form.', 'webcam-lite-for-gravity-forms' ); ?></li>
-			<li><?php esc_html_e( 'Multi Image Webcam for Gravity Forms saves several photos from one webcam in a single field.', 'webcam-lite-for-gravity-forms' ); ?></li>
-			<li><?php esc_html_e( 'Multi Image Cam for Gravity Forms saves several photos and lets visitors switch between available cameras.', 'webcam-lite-for-gravity-forms' ); ?></li>
-		</ul>
-		<p><a href="https://gfaddon.ujwolb.com.np/"><?php esc_html_e( 'Compare webcam add-ons', 'webcam-lite-for-gravity-forms' ); ?></a></p>
+		<?php render_paid_addon_links(); ?>
+		<dialog id="ujw0l-webcam-field-limit" aria-labelledby="ujw0l-webcam-field-limit-title" style="max-width: min(32rem, calc(100vw - 2rem)); box-sizing: border-box; padding: 1.5rem; border: 1px solid #c3c4c7; border-radius: 8px;">
+			<h2 id="ujw0l-webcam-field-limit-title"><?php esc_html_e( 'Webcam Lite field limit', 'webcam-lite-for-gravity-forms' ); ?></h2>
+			<p><?php esc_html_e( 'Webcam Lite allows one field per form. For more fields or photos, choose a paid add-on:', 'webcam-lite-for-gravity-forms' ); ?></p>
+			<?php render_paid_addon_links(); ?>
+			<button type="button" class="button button-primary" data-close-webcam-notice><?php esc_html_e( 'Close', 'webcam-lite-for-gravity-forms' ); ?></button>
+		</dialog>
 	</li>
+	<?php
+}
+
+function render_paid_addon_links() {
+	$addons = array(
+		array(
+			'url'         => 'https://gfaddon.ujwolb.com.np/addon/webcam-for-gravity-forms/',
+			'name'        => __( 'Webcam for Gravity Forms', 'webcam-lite-for-gravity-forms' ),
+			'description' => __( 'Add separate webcam fields to the same form.', 'webcam-lite-for-gravity-forms' ),
+		),
+		array(
+			'url'         => 'https://gfaddon.ujwolb.com.np/addon/multi-image-webcam-for-gravity-forms/',
+			'name'        => __( 'Multi Image Webcam for Gravity Forms', 'webcam-lite-for-gravity-forms' ),
+			'description' => __( 'Save several photos from one webcam in a single field.', 'webcam-lite-for-gravity-forms' ),
+		),
+		array(
+			'url'         => 'https://gfaddon.ujwolb.com.np/addon/multi-image-cam-for-gravity-forms/',
+			'name'        => __( 'Multi Image Cam for Gravity Forms', 'webcam-lite-for-gravity-forms' ),
+			'description' => __( 'Save several photos and switch between available cameras.', 'webcam-lite-for-gravity-forms' ),
+		),
+	);
+	?>
+	<ul>
+		<?php foreach ( $addons as $addon ) : ?>
+			<li>
+				<a href="<?php echo esc_url( $addon['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $addon['name'] ); ?><span class="screen-reader-text"><?php esc_html_e( ' (opens in a new tab)', 'webcam-lite-for-gravity-forms' ); ?></span></a>
+				<p><?php echo esc_html( $addon['description'] ); ?></p>
+			</li>
+		<?php endforeach; ?>
+	</ul>
 	<?php
 }
 

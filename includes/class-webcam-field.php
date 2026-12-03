@@ -21,10 +21,27 @@ class Webcam_Field extends \GF_Field {
 	}
 
 	public function get_form_editor_inline_script_on_page_render() {
-		return sprintf(
+		$defaults = sprintf(
 			'window.SetDefaultValues_ujw0l_webcam_lite = function (field) { field.label = %s; return field; };',
 			wp_json_encode( __( 'Webcam photo', 'webcam-lite-for-gravity-forms' ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT )
 		);
+		$limit = <<<'JS'
+gform.addFilter('gform_form_editor_can_field_be_added', function (canAdd, type) {
+	if (!canAdd || type !== 'ujw0l_webcam_lite' || !GetFieldsByType([type]).length) {
+		return canAdd;
+	}
+
+	const notice = document.getElementById('ujw0l-webcam-field-limit');
+	if (!notice.open) {
+		document.body.appendChild(notice);
+		notice.querySelector('[data-close-webcam-notice]').onclick = () => notice.close();
+		notice.showModal();
+	}
+	return false;
+});
+JS;
+
+		return $defaults . "\n" . $limit;
 	}
 
 	public function get_form_editor_field_icon() {
